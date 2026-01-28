@@ -1,0 +1,155 @@
+.loader {
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  position: relative;
+}
+
+.loader div {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #3498db; /* blu carino */
+  border-radius: 50%;
+  animation: loader 1.2s linear infinite;
+}
+
+.loader div:nth-child(1) {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 0s;
+}
+.loader div:nth-child(2) {
+  top: 14px;
+  left: 14px;
+  animation-delay: 0.1s;
+}
+.loader div:nth-child(3) {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  animation-delay: 0.2s;
+}
+.loader div:nth-child(4) {
+  bottom: 14px;
+  left: 14px;
+  animation-delay: 0.3s;
+}
+.loader div:nth-child(5) {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 0.4s;
+}
+.loader div:nth-child(6) {
+  bottom: 14px;
+  right: 14px;
+  animation-delay: 0.5s;
+}
+.loader div:nth-child(7) {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  animation-delay: 0.6s;
+}
+.loader div:nth-child(8) {
+  top: 14px;
+  right: 14px;
+  animation-delay: 0.7s;
+}
+
+@keyframes loader {
+  0%,
+  100% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+.UserPage {
+  display: flex;
+}
+
+.userpage-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  gap: 20px;
+}
+
+.userpage-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background-color: white;
+}
+
+.userPage-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.userPage-info {
+  font-size: 18px;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid black;
+  background-color: #d6d6d6;
+  border-radius: 5px;
+}
+
+.userpage-post-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.userpage-input-area {
+  display: flex;
+  gap: 10px;
+}
+
+.userpage-input {
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 300px;
+}
+
+.userpage-input:focus {
+  outline: none;
+  border-color: #144e9b;
+  box-shadow: 0 0 5px rgba(20, 78, 155, 0.5);
+}
+
+.userpage-input-btn {
+  background-color: #144e9b;
+  color: white;
+}
+
+.user-post {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid black;
+  border-radius: 5px;
+  padding: 10px;
+}

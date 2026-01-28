@@ -1,0 +1,10 @@
+.app-container {
+  display: flex;
+}
+
+.homepage-pre-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
