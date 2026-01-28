@@ -7,8 +7,7 @@ const Sidebar = ({
 }: {
   setUser: React.Dispatch<React.SetStateAction<User | null>>; // <-- fix here
 }) => {
- 
-const navigate = useNavigate();
+  const navigate = useNavigate();
 
   function handleLogout() {
     localStorage.removeItem("accessToken");

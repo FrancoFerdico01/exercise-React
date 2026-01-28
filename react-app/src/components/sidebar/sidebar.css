@@ -45,7 +45,7 @@
   text-transform: uppercase;
 }
 
-.sidebar-item-link{
+.sidebar-item-link {
   text-decoration: none;
   color: white;
   font-weight: bold;
@@ -61,7 +61,6 @@
 .Sidebar:hover {
   width: 250px;
   padding: 20px;
-
 }
 
 /* Stato "chiuso" */

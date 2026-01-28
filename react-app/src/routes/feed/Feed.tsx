@@ -2,20 +2,17 @@ import { useEffect, useState } from "react";
 import type { Post } from "../../utils/types";
 
 const Feed = () => {
-    const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<Post[]>([]);
 
-
-     
   useEffect(() => {
     async function fetchPosts() {
       try {
-
         const postsRes = await fetch("https://dummyjson.com/posts");
         const postsData = await postsRes.json();
         const posts = postsData.posts;
 
         const formattedPosts: Post[] = posts.map(
-          (post: {id: number; title: string; body: string }) => ({
+          (post: { id: number; title: string; body: string }) => ({
             id: post.id,
             title: post.title,
             body: post.body,
@@ -40,8 +37,7 @@ const Feed = () => {
           <h2>{post.title}</h2>
           <p>{post.body}</p>
         </div>
-      ))
-      }
+      ))}
     </div>
   );
 };

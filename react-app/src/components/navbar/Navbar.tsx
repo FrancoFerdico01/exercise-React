@@ -20,6 +20,7 @@ export const UserContext = createContext<{
   user: User | null;
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
 } | null>(null);
+
 const Navbar = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalTypeState, setModalTypeState] = useState<"login" | "signup">(
@@ -30,7 +31,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   function handleModalClick(e: React.MouseEvent<HTMLButtonElement>) {
     const token = localStorage.getItem("accessToken");
-  
+
     if (token) {
       navigate("/userpage");
     } else {
@@ -39,32 +40,30 @@ const Navbar = () => {
     }
   }
 
-useEffect(() => {
-  async function restoreUser() {
-    const token = localStorage.getItem("accessToken");
-    if (!token) return;
+  useEffect(() => {
+    async function restoreUser() {
+      const token = localStorage.getItem("accessToken");
+      if (!token) return;
 
-    try {
-      const res = await fetch("https://dummyjson.com/auth/me", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      try {
+        const res = await fetch("https://dummyjson.com/auth/me", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
-      if (!res.ok) throw new Error("Token non valido");
+        if (!res.ok) throw new Error("Token non valido");
 
-      const data = await res.json();
-      setUser(data);
-    } catch {
-      localStorage.removeItem("accessToken");
-      setUser(null);
+        const data = await res.json();
+        setUser(data);
+      } catch {
+        localStorage.removeItem("accessToken");
+        setUser(null);
+      }
     }
-  }
 
-  restoreUser();
-}, []);
-
-
+    restoreUser();
+  }, []);
 
   return (
     <UserContext.Provider value={{ user, setUser }}>
@@ -78,8 +77,8 @@ useEffect(() => {
               {user ? (
                 <div className="navbar-user">
                   <h4 className="navbar-user-greet">{user.firstName}!</h4>
-                 <Link to="/userpage">
-                  <img src={user.image} alt={user.username} width={40} />
+                  <Link to="/userpage">
+                    <img src={user.image} alt={user.username} width={40} />
                   </Link>
                 </div>
               ) : (

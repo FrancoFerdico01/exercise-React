@@ -22,7 +22,7 @@ const router = createBrowserRouter([
       {
         path: "/feed",
         element: <Feed />,
-      }
+      },
     ],
   },
 ]);

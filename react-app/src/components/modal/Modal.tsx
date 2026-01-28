@@ -17,7 +17,6 @@ const Modal = ({
 }) => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  // const [loggedIn, setLoggedIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   function closeModal() {
@@ -49,7 +48,6 @@ const Modal = ({
       navigate("/userpage");
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (err: any) {
-      console.error("AUTH ERROR ❌", err);
       setError(err.message);
     }
   }

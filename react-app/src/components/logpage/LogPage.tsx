@@ -3,7 +3,6 @@ import "./logpage.css";
 
 const LogPage = () => {
 
-
   return (
     <div className="LogPage">
       <h1>TestBook il Social del momento!</h1>

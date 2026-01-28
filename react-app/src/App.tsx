@@ -1,28 +1,25 @@
 import "./App.css";
 import Modal from "./components/modal/Modal";
 import LogPage from "./components/logpage/LogPage";
-import { useContext, useEffect} from "react";
-// import type { User } from "./utils/types";
+import { useContext, useEffect } from "react";
 import {
   modal as ModalContext,
   modalType as ModalTypeContext,
-  UserContext
+  UserContext,
 } from "./components/navbar/Navbar";
 import { useNavigate } from "react-router-dom";
 
 function App() {
-  // const [user, setUser] = useState<User | null>(null);
-  const context =  useContext(UserContext);
+  const context = useContext(UserContext);
   if (!context) throw new Error("UserContext missing");
-  const { setUser } = context;    
+  const { setUser } = context;
   const modal = useContext(ModalContext);
   const modalType = useContext(ModalTypeContext);
 
   const navigate = useNavigate();
 
-   useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
-      console.log("⏱️ Sessione scaduta (30s)");
       localStorage.removeItem("accessToken");
       setUser(null);
       navigate("/");
